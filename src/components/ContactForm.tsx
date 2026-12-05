@@ -44,8 +44,8 @@ export function ContactForm({ labelledBy }: { labelledBy: string }) {
           Message sent.
         </h3>
         <p className="mt-2 text-sm leading-6 text-ink-soft">
-          We&apos;ll reply to the email you left. If it&apos;s about a trailer for this weekend,
-          calling is faster: {site.phone}.
+          We sent a confirmation to the email you left, and we&apos;ll write you back. If you
+          need an answer sooner, call {site.phone}.
         </p>
         <button type="button" className={`${outlineButtonClass} mt-4`} onClick={() => setSubmitted(false)}>
           Send another message

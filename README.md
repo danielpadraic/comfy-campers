@@ -18,7 +18,7 @@ vercel env add RESEND_API_KEY --scope danielpadraics-projects
 vercel env add RESEND_FROM_EMAIL --scope danielpadraics-projects
 ```
 
-`onboarding@resend.dev` can be used for a first test, but Resend only delivers that sender to the account owner's inbox.
+The app reads `RESEND_API_KEY` on the server. `onboarding@resend.dev` only delivers to the Resend account owner's inbox. To reach `comfycampersidaho@gmail.com` and the CC address, verify `comfycampersidaho.com` in Resend and set `RESEND_FROM_EMAIL` to an address on that domain.
 
 ## Getting Started
 

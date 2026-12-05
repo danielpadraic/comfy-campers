@@ -2,6 +2,15 @@
 
 import { Resend } from "resend";
 import { site } from "@/data/site";
+import {
+  businessHtml,
+  businessSubject,
+  businessText,
+  confirmationHtml,
+  confirmationSubject,
+  confirmationText,
+  formatInquiryDate,
+} from "@/lib/inquiry-email";
 import { isRentalChoice, rentalChoiceLabel, type RentalChoice } from "@/lib/rental-options";
 
 const TO = "comfycampersidaho@gmail.com";
@@ -59,44 +68,49 @@ export async function sendInquiry(input: InquiryInput): Promise<InquiryResult> {
     return { ok: false, error: "That message is too long. Call us instead." };
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return {
-      ok: false,
-      error: `Email isn't set up yet. Call ${site.phone} or write ${site.email}.`,
-    };
-  }
+  const inquiry = {
+    trailerLabel: isTrailerInquiry ? `${trailerName} (${trailerSlug})` : "General Contact",
+    rentalLabel: rentalChoiceLabel(choice),
+    name,
+    email,
+    phone: phone || "Not provided",
+    startDate: formatInquiryDate(startDate),
+    endDate: formatInquiryDate(endDate),
+    message: message || "Not provided",
+    choice,
+  };
+  const from = process.env.RESEND_FROM_EMAIL ?? "Comfy Campers <inquiries@comfycampersidaho.com>";
 
-  const from = process.env.RESEND_FROM_EMAIL ?? "Comfy Campers <onboarding@resend.dev>";
-  const trailerLine = isTrailerInquiry ? `${trailerName} (${trailerSlug})` : "General question";
-  const lines = [
-    `Trailer: ${trailerLine}`,
-    `Rental option: ${rentalChoiceLabel(choice)}`,
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Phone: ${phone || "Not provided"}`,
-    `Start date: ${startDate || "Not provided"}`,
-    `End date: ${endDate || "Not provided"}`,
-    "",
-    "Message:",
-    message || "Not provided",
-  ];
-  const text = lines.join("\n");
-  const subject = isTrailerInquiry
-    ? `Trailer inquiry: ${trailerName}`
-    : `Contact message from ${name}`;
+  try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const [notice, confirmation] = await Promise.all([
+      resend.emails.send({
+        from,
+        to: TO,
+        cc: CC,
+        replyTo: email,
+        subject: businessSubject(inquiry),
+        html: businessHtml(inquiry),
+        text: businessText(inquiry),
+      }),
+      resend.emails.send({
+        from,
+        to: email,
+        replyTo: site.email,
+        subject: confirmationSubject(),
+        html: confirmationHtml(inquiry),
+        text: confirmationText(inquiry),
+      }),
+    ]);
 
-  const resend = new Resend(apiKey);
-  const { error } = await resend.emails.send({
-    from,
-    to: TO,
-    cc: CC,
-    replyTo: email,
-    subject,
-    text,
-  });
-
-  if (error) {
+    if (notice.error || confirmation.error) {
+      console.error("Inquiry email failed", notice.error ?? confirmation.error);
+      return {
+        ok: false,
+        error: `We couldn't send that. Call ${site.phone} or email ${site.email}.`,
+      };
+    }
+  } catch (error) {
     console.error("Inquiry email failed", error);
     return {
       ok: false,

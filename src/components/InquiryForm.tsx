@@ -67,8 +67,8 @@ export function InquiryForm({ trailerName, trailerSlug, labelledBy }: InquiryFor
             We got your note.
           </h3>
           <p className="mt-2 text-sm leading-6 text-ink-soft">
-            We&apos;ll look at the {trailerName} for those dates and write you back. If you need
-            an answer sooner, call {site.phone}.
+            We sent a confirmation to your email. We&apos;ll look at the {trailerName} for those
+            dates and write you back. If you need an answer sooner, call {site.phone}.
           </p>
           <button
             type="button"
