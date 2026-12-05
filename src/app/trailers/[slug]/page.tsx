@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckIcon } from "@/components/icons";
+import { IncludedFeatures } from "@/components/IncludedFeatures";
 import { InquiryForm } from "@/components/InquiryForm";
 import { TrailerArt } from "@/components/TrailerArt";
 import { TrailerCard } from "@/components/TrailerCard";
+import { site } from "@/data/site";
 import { getTrailer, trailers } from "@/data/trailers";
 import { formatMoney } from "@/lib/format";
 import { weeklySavings } from "@/lib/trailers";
@@ -95,18 +96,56 @@ export default async function TrailerPage({ params }: TrailerPageProps) {
             ))}
           </dl>
 
-          <h2 className="mt-10 font-display text-3xl text-forest">Included</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {trailer.features.map((feature) => (
-              <li
-                key={feature}
-                className="flex items-start gap-2 rounded-2xl border border-line bg-white px-3 py-3 text-sm font-semibold text-ink"
-              >
-                <CheckIcon className="mt-0.5 shrink-0 text-forest" />
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
+          <IncludedFeatures features={trailer.features} />
+
+          <h2 className="mt-10 font-display text-3xl text-forest">Before you book</h2>
+          <dl className="mt-4 grid gap-3">
+            <div className="rounded-2xl border border-line bg-white px-4 py-4">
+              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-amber-deep">
+                Starting rates
+              </dt>
+              <dd className="mt-2 text-base font-semibold leading-6 text-ink">
+                Daily {formatMoney(trailer.nightly)} · Weekly {formatMoney(trailer.weekly)} ·
+                Monthly {formatMoney(trailer.monthly)}
+              </dd>
+            </div>
+            <div className="rounded-2xl border border-line bg-white px-4 py-4">
+              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-amber-deep">
+                Security deposit
+              </dt>
+              <dd className="mt-2 text-base leading-6 text-ink-soft">
+                A security deposit is required. We&apos;ll tell you the amount when we confirm
+                the trailer.
+              </dd>
+            </div>
+            <div className="rounded-2xl border border-line bg-white px-4 py-4">
+              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-amber-deep">
+                Pickup
+              </dt>
+              <dd className="mt-2 text-base leading-6 text-ink-soft">
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-forest underline decoration-amber/60 underline-offset-4"
+                >
+                  {site.address}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <span className="mt-1 block">
+                  {site.hours}. {site.hoursNote}.
+                </span>
+              </dd>
+            </div>
+            <div className="rounded-2xl border border-line bg-white px-4 py-4">
+              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-amber-deep">
+                Confirm it
+              </dt>
+              <dd className="mt-2 text-base leading-6 text-ink-soft">
+                Call or message us with your dates and tow vehicle to confirm availability.
+              </dd>
+            </div>
+          </dl>
         </div>
 
         <aside
@@ -144,8 +183,8 @@ export default async function TrailerPage({ params }: TrailerPageProps) {
             </p>
           ) : null}
           <p className="mt-3 text-sm leading-6 text-muted">
-            Starting rates for this trailer. We&apos;ll confirm what&apos;s available when you
-            reach out.
+            These are starting rates. A security deposit is required. Call or message us with
+            your dates and tow vehicle to confirm availability.
           </p>
 
           <h2 id="booking-heading" className="mt-8 font-display text-3xl text-forest">

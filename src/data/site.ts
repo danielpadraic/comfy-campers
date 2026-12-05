@@ -14,10 +14,10 @@ export const site = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=8255+Ustick+Rd%2C+Nampa%2C+ID+83687",
   about:
-    "Comfy Campers is a family-owned business run by Idaho natives who grew up camping and exploring the outdoors. We’re based in Nampa and rent quality, reliable trailers so families can make memories and get out and see more of Idaho and the rest of the country.",
+    "We’re a Nampa family that grew up camping around Idaho. We rent clean, reliable trailers so you can get out of town without the hassle of owning one.",
   description:
     "Family-owned trailer rentals in Nampa, Idaho. Clean campers for weekends and longer trips, with pickup at 8255 Ustick Rd. Call (208) 703-5309.",
-  slogan: ["Explore", "Rest", "Repeat"],
+  slogan: "Explore · Rest · Repeat",
 } as const;
 
 export const mainNav = [

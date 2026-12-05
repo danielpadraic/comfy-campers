@@ -7,8 +7,7 @@ import { amberButtonClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Comfy Campers is a family-owned trailer rental business in Nampa, Idaho, run by Idaho natives.",
+  description: site.about,
 };
 
 export default function AboutPage() {
