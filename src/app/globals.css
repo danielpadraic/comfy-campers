@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1b4332;
+  --color-forest-deep: #0f2a20;
+  --color-forest-mid: #2d6a4f;
+  --color-forest-soft: #e4efe8;
+  --color-amber: #e07a3d;
+  --color-amber-deep: #c4622d;
+  --color-amber-light: #e8894f;
+  --color-amber-soft: #f8e6d4;
+  --color-cream: #f8f5f0;
+  --color-cream-dark: #efe8dc;
+  --color-ink: #1c1917;
+  --color-ink-soft: #44403c;
+  --color-muted: #6b6560;
+  --color-line: #e4ddd2;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 0% -10%, rgb(224 122 61 / 0.09), transparent 50%),
+    radial-gradient(ellipse 50% 32% at 100% 0%, rgb(27 67 50 / 0.06), transparent 46%);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: #e07a3d;
+  color: #0f2a20;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 80;
+  transform: translateY(-160%);
+  border-radius: 9999px;
+  background: #e07a3d;
+  color: #0f2a20;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid #0f2a20;
+  outline-offset: 3px;
+}
+
+.card-lift {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.card-art {
+  transition: transform 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgb(27 67 50 / 0.12);
+  }
+
+  .card-lift:hover .card-art {
+    transform: scale(1.04);
+  }
+}
+
+.card-lift:active {
+  transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-lift:hover,
+  .card-lift:hover .card-art,
+  .card-lift:active {
+    transform: none;
+  }
+}
