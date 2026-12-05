@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { Slogan } from "@/components/Slogan";
 import { footerNav, site } from "@/data/site";
 
 export function SiteFooter() {
@@ -9,8 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo tone="cream" />
-          <Slogan className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-cream" />
-          <p className="mt-3 max-w-xs text-sm leading-6 text-cream/75">
+          <p className="mt-4 max-w-xs text-sm leading-6 text-cream/75">
             Stay on the lot in Nampa, or tow a trailer out of town.
           </p>
         </div>
@@ -49,18 +47,20 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-amber">Talk to us</p>
-          <a
-            href={site.phoneHref}
-            className="mt-4 inline-flex min-h-11 items-center text-lg font-bold hover:text-amber"
-          >
-            {site.phone}
-          </a>
-          <a
-            href={site.emailHref}
-            className="inline-flex min-h-11 items-center text-sm font-semibold break-words hover:text-amber"
-          >
-            {site.email}
-          </a>
+          <div className="mt-4 flex flex-col gap-2">
+            <a
+              href={site.phoneHref}
+              className="inline-flex min-h-11 w-fit items-center text-lg font-bold hover:text-amber"
+            >
+              {site.phone}
+            </a>
+            <a
+              href={site.emailHref}
+              className="inline-flex min-h-11 w-fit max-w-full items-center break-all text-sm font-semibold leading-5 hover:text-amber"
+            >
+              {site.email}
+            </a>
+          </div>
         </div>
       </div>
       <div className="border-t border-white/10">

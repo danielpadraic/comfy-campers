@@ -17,7 +17,6 @@ export const site = {
     "We’re a Nampa family that grew up camping around Idaho. We rent clean, reliable trailers so you can get out of town without the hassle of owning one.",
   description:
     "Stay in a trailer at 8255 Ustick Rd in Nampa, or tow one and travel with it. On-the-road rates are three times the on-site price. Call (208) 703-5309.",
-  slogan: "Explore · Rest · Repeat",
 } as const;
 
 export const mainNav = [

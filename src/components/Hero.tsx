@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Slogan } from "@/components/Slogan";
 import { fleetSummary, getTrailer } from "@/data/trailers";
 import { site } from "@/data/site";
 import { formatMoney } from "@/lib/format";
@@ -24,7 +23,6 @@ export function Hero() {
             <h1 className="mt-5 max-w-xl text-balance font-display text-[2.35rem] leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
               Stay on the lot, or take a trailer on the road.
             </h1>
-            <Slogan className="mt-4 text-sm font-bold uppercase tracking-[0.22em] text-cream sm:text-base" />
           </div>
           <div className="flex flex-col items-center justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <Image
