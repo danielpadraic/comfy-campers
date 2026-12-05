@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DualRates } from "@/components/DualRates";
 import { IncludedFeatures } from "@/components/IncludedFeatures";
 import { InquiryForm } from "@/components/InquiryForm";
 import { TrailerArt } from "@/components/TrailerArt";
@@ -8,6 +9,7 @@ import { TrailerCard } from "@/components/TrailerCard";
 import { site } from "@/data/site";
 import { getTrailer, trailers } from "@/data/trailers";
 import { formatMoney } from "@/lib/format";
+import { roadRate } from "@/lib/rental-options";
 import { weeklySavings } from "@/lib/trailers";
 import { amberButtonClass } from "@/lib/ui";
 
@@ -28,7 +30,7 @@ export async function generateMetadata({ params }: TrailerPageProps): Promise<Me
 
   return {
     title: trailer.name,
-    description: `${trailer.summary} Sleeps ${trailer.sleepsLabel}. From ${formatMoney(trailer.nightly)} a night in Nampa.`,
+    description: `${trailer.summary} Stay on-site from ${formatMoney(trailer.nightly)} a night, or take it on the road from ${formatMoney(roadRate(trailer.nightly))}.`,
   };
 }
 
@@ -68,17 +70,24 @@ export default async function TrailerPage({ params }: TrailerPageProps) {
             {trailer.name}
           </h1>
           <p className="mt-4 text-pretty text-lg leading-relaxed text-ink-soft">{trailer.summary}</p>
-          <p className="mt-4 text-sm font-bold text-forest">
-            Daily {formatMoney(trailer.nightly)}
-            <span className="px-2 text-amber" aria-hidden="true">
-              ·
-            </span>
-            Weekly {formatMoney(trailer.weekly)}
-            <span className="px-2 text-amber" aria-hidden="true">
-              ·
-            </span>
-            Monthly {formatMoney(trailer.monthly)}
-          </p>
+          <div className="mt-6">
+            <DualRates
+              nightly={trailer.nightly}
+              weekly={trailer.weekly}
+              monthly={trailer.monthly}
+              layout="full"
+            />
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <p className="rounded-2xl bg-forest-soft px-4 py-3 text-sm leading-6 text-ink">
+              <span className="font-bold text-forest">Stay On-Site. </span>
+              The trailer stays at {site.address}. You stay in it. You don&apos;t need a truck.
+            </p>
+            <p className="rounded-2xl bg-amber-soft px-4 py-3 text-sm leading-6 text-ink">
+              <span className="font-bold text-amber-deep">Take On the Road. </span>
+              You tow it and travel with it. Those rates are three times the on-site price.
+            </p>
+          </div>
           <a href="#booking" className={`${amberButtonClass} mt-6 w-full lg:hidden`}>
             Ask about dates
           </a>
@@ -104,9 +113,16 @@ export default async function TrailerPage({ params }: TrailerPageProps) {
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-amber-deep">
                 Starting rates
               </dt>
-              <dd className="mt-2 text-base font-semibold leading-6 text-ink">
-                Daily {formatMoney(trailer.nightly)} · Weekly {formatMoney(trailer.weekly)} ·
-                Monthly {formatMoney(trailer.monthly)}
+              <dd className="mt-2 text-base leading-6 text-ink">
+                <span className="block font-semibold">
+                  On-site: {formatMoney(trailer.nightly)} / night · {formatMoney(trailer.weekly)}{" "}
+                  / week · {formatMoney(trailer.monthly)} / month
+                </span>
+                <span className="mt-1 block font-semibold">
+                  On the road: {formatMoney(roadRate(trailer.nightly))} / night ·{" "}
+                  {formatMoney(roadRate(trailer.weekly))} / week ·{" "}
+                  {formatMoney(roadRate(trailer.monthly))} / month
+                </span>
               </dd>
             </div>
             <div className="rounded-2xl border border-line bg-white px-4 py-4">
@@ -142,7 +158,8 @@ export default async function TrailerPage({ params }: TrailerPageProps) {
                 Confirm it
               </dt>
               <dd className="mt-2 text-base leading-6 text-ink-soft">
-                Call or message us with your dates and tow vehicle to confirm availability.
+                Call or message us with your dates, whether you want to stay on-site or take it on the
+                road, and your tow vehicle if you&apos;re taking it.
               </dd>
             </div>
           </dl>
@@ -153,38 +170,24 @@ export default async function TrailerPage({ params }: TrailerPageProps) {
           className="scroll-mt-28 rounded-3xl border border-line bg-white p-5 shadow-[0_12px_40px_rgb(27_67_50/0.08)] sm:p-6 lg:sticky lg:top-24"
         >
           <h2 className="font-display text-3xl text-forest">Rates</h2>
-          <ul className="mt-4 grid grid-cols-3 gap-2">
-            <li className="rounded-2xl bg-cream px-2 py-3 text-center">
-              <p className="text-xs font-bold uppercase tracking-wide text-muted">Daily</p>
-              <p className="mt-1 font-display text-xl text-ink sm:text-2xl">
-                {formatMoney(trailer.nightly)}
-              </p>
-              <p className="mt-1 text-xs text-muted">per night</p>
-            </li>
-            <li className="rounded-2xl bg-amber-soft px-2 py-3 text-center ring-1 ring-amber">
-              <p className="text-xs font-bold uppercase tracking-wide text-amber-deep">Weekly</p>
-              <p className="mt-1 font-display text-xl text-ink sm:text-2xl">
-                {formatMoney(trailer.weekly)}
-              </p>
-              <p className="mt-1 text-xs text-muted">7 nights</p>
-            </li>
-            <li className="rounded-2xl bg-cream px-2 py-3 text-center">
-              <p className="text-xs font-bold uppercase tracking-wide text-muted">Monthly</p>
-              <p className="mt-1 font-display text-xl text-ink sm:text-2xl">
-                {formatMoney(trailer.monthly)}
-              </p>
-              <p className="mt-1 text-xs text-muted">long stay</p>
-            </li>
-          </ul>
+          <div className="mt-4">
+            <DualRates
+              nightly={trailer.nightly}
+              weekly={trailer.weekly}
+              monthly={trailer.monthly}
+              layout="full"
+            />
+          </div>
           {savings > 0 ? (
             <p className="mt-3 text-sm leading-6 text-ink-soft">
-              A week is {formatMoney(trailer.weekly)}, which is {formatMoney(savings)} less than
-              seven nights at the daily rate.
+              On-site, a week is {formatMoney(trailer.weekly)}, which is {formatMoney(savings)}{" "}
+              less than seven nights. On the road, use three times those on-site rates.
             </p>
           ) : null}
           <p className="mt-3 text-sm leading-6 text-muted">
             These are starting rates. A security deposit is required. Call or message us with
-            your dates and tow vehicle to confirm availability.
+            your dates, the option you want, and your tow vehicle if you&apos;re taking it on the
+            road.
           </p>
 
           <h2 id="booking-heading" className="mt-8 font-display text-3xl text-forest">

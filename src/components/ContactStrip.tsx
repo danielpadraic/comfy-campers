@@ -10,7 +10,8 @@ export function ContactStrip() {
             Ask us what’s open.
           </h2>
           <p className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-cream/80">
-            Call {site.phone}. Hours are {site.hours}. {site.hoursNote}.
+            Call {site.phone} and tell us if you want to stay on the lot or take a trailer with you.
+            Hours are {site.hours}. {site.hoursNote}.
           </p>
           <a href={site.phoneHref} className={`${amberButtonClass} mt-6 w-full sm:w-auto`}>
             Call {site.phone}

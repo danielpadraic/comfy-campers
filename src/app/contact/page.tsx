@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="We're around"
         title="Contact"
-        lede="Questions about dates, a tow vehicle, or which trailer fits your group? Send a note or just call."
+        lede="Tell us if you want to stay on the lot or take a trailer on the road. Dates, a truck, or which unit fits — send a note or call."
       />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
         <div className="flex flex-col gap-6 lg:col-start-2">

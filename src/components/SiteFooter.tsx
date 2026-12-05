@@ -11,7 +11,7 @@ export function SiteFooter() {
           <Logo tone="cream" />
           <Slogan className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-cream" />
           <p className="mt-3 max-w-xs text-sm leading-6 text-cream/75">
-            Family-owned trailer rentals in Nampa, Idaho.
+            Stay on the lot in Nampa, or tow a trailer out of town.
           </p>
         </div>
         <nav aria-label="Footer">

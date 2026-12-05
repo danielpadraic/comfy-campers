@@ -4,6 +4,7 @@ import { Slogan } from "@/components/Slogan";
 import { fleetSummary, getTrailer } from "@/data/trailers";
 import { site } from "@/data/site";
 import { formatMoney } from "@/lib/format";
+import { roadRate } from "@/lib/rental-options";
 import { amberButtonClass, creamOutlineButtonClass } from "@/lib/ui";
 
 export function Hero() {
@@ -21,7 +22,7 @@ export function Hero() {
               Pickup in Nampa
             </p>
             <h1 className="mt-5 max-w-xl text-balance font-display text-[2.35rem] leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Rent a trailer in Nampa and get out of town.
+              Stay on the lot, or take a trailer on the road.
             </h1>
             <Slogan className="mt-4 text-sm font-bold uppercase tracking-[0.22em] text-cream sm:text-base" />
           </div>
@@ -40,19 +41,20 @@ export function Hero() {
                 className="mt-6 w-full max-w-sm rounded-2xl bg-cream px-4 py-3 text-ink shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
               >
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-deep">
-                  On the lot
+                  On the lot or on the road
                 </p>
                 <p className="mt-1 font-display text-2xl leading-tight text-forest">{spotlight.name}</p>
                 <p className="mt-1 text-sm font-semibold text-ink-soft">
-                  Sleeps {spotlight.sleepsLabel} · from {formatMoney(spotlight.nightly)} a night
+                  On-site {formatMoney(spotlight.nightly)} / night · On the road{" "}
+                  {formatMoney(roadRate(spotlight.nightly))} / night
                 </p>
               </Link>
             ) : null}
           </div>
           <div className="lg:col-start-1 lg:row-start-2">
             <p className="max-w-xl text-pretty text-lg leading-relaxed text-cream/85">
-              Family-owned rentals on Ustick Road. Clean campers, plain rates, and someone local
-              to call if you want help matching a trailer to your truck.
+              Stay in a trailer parked at {site.address}, or tow one and travel with it. On-the-road
+              rates are three times the on-site price.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/trailers" className={`${amberButtonClass} w-full sm:w-auto`}>
@@ -63,7 +65,11 @@ export function Hero() {
               </a>
             </div>
             <p className="mt-8 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/15 pt-6 text-sm font-semibold leading-6 text-cream/80">
-              <span>From {formatMoney(fleet.nightly)} a night</span>
+              <span>On-site from {formatMoney(fleet.nightly)} / night</span>
+              <span className="text-amber" aria-hidden="true">
+                ·
+              </span>
+              <span>On the road from {formatMoney(roadRate(fleet.nightly))} / night</span>
               <span className="text-amber" aria-hidden="true">
                 ·
               </span>

@@ -1,15 +1,15 @@
 const steps = [
   {
     title: "Pick a trailer",
-    body: "Look through the three on the lot and choose the one that fits your group.",
+    body: "Choose which one, and whether you want to stay on the lot or take it on the road.",
   },
   {
     title: "Call or send your dates",
-    body: "Tell us when you want it and what you’re towing with. We’ll check if it’s free.",
+    body: "Tell us the dates. If you’re towing, tell us about the truck too. We’ll check if it’s free.",
   },
   {
-    title: "Pickup on Ustick Road",
-    body: "If the dates work, you pick the trailer up at our place in Nampa.",
+    title: "Stay, or pick up and go",
+    body: "On-site stays happen at 8255 Ustick Rd. Road rentals hook up there and leave with you.",
   },
 ] as const;
 
@@ -20,7 +20,7 @@ export function HowItWorks() {
         How it works
       </h2>
       <p className="mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-ink-soft">
-        No online checkout yet. Three steps, then you’re on the road.
+        No online checkout yet. Tell us which way you want the trailer, and we’ll confirm the dates.
       </p>
       <ol className="mt-8 grid list-none gap-4 md:grid-cols-3">
         {steps.map((step, index) => (

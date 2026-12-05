@@ -15,7 +15,7 @@ export function FeaturedTrailers() {
               Trailers on the lot
             </h2>
             <p className="mt-3 text-pretty text-lg leading-relaxed text-ink-soft">
-              A bunkhouse and two fifth-wheel toy haulers. Rates are listed on each one.
+              A bunkhouse and two fifth-wheel toy haulers. Each one shows an on-site rate and an on-the-road rate.
             </p>
           </div>
           <Link href="/trailers" className={`${forestButtonClass} w-full shrink-0 sm:w-auto`}>

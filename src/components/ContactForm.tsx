@@ -2,10 +2,14 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/data/site";
+import { sendInquiry } from "@/lib/send-inquiry";
+import { RentalChoiceFields } from "@/components/RentalChoiceFields";
 import { amberButtonClass, fieldClass, labelClass, outlineButtonClass } from "@/lib/ui";
 
 export function ContactForm({ labelledBy }: { labelledBy: string }) {
   const [submitted, setSubmitted] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -13,15 +17,23 @@ export function ContactForm({ labelledBy }: { labelledBy: string }) {
     successRef.current?.focus();
   }, [submitted]);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    console.log("Contact message", {
+    setError(null);
+    setPending(true);
+    const result = await sendInquiry({
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
       phone: String(data.get("phone") ?? ""),
       message: String(data.get("message") ?? ""),
+      rentalOption: String(data.get("rentalOption") ?? ""),
     });
+    setPending(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
     setSubmitted(true);
   }
 
@@ -45,6 +57,7 @@ export function ContactForm({ labelledBy }: { labelledBy: string }) {
   return (
     <form aria-labelledby={labelledBy} onSubmit={onSubmit} className="grid gap-4">
       <p className="text-sm text-muted">Fields marked * are required.</p>
+      <RentalChoiceFields />
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>
           Name<span aria-hidden="true"> *</span>
@@ -68,8 +81,13 @@ export function ContactForm({ labelledBy }: { labelledBy: string }) {
           required
         />
       </label>
-      <button type="submit" className={`${amberButtonClass} w-full sm:w-auto`}>
-        Send message
+      {error ? (
+        <p role="alert" className="text-sm font-semibold text-amber-deep">
+          {error}
+        </p>
+      ) : null}
+      <button type="submit" className={`${amberButtonClass} w-full sm:w-auto`} disabled={pending}>
+        {pending ? "Sending..." : "Send message"}
       </button>
     </form>
   );

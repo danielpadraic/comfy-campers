@@ -1,5 +1,5 @@
 export const amberButtonClass =
-  "inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-amber px-5 text-center text-base font-bold text-forest-deep transition hover:bg-amber-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
+  "inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-amber px-5 text-center text-base font-bold text-forest-deep transition hover:bg-amber-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber disabled:cursor-not-allowed disabled:opacity-60";
 
 export const forestButtonClass =
   "inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-forest px-5 text-center text-base font-bold text-cream transition hover:bg-forest-mid focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";

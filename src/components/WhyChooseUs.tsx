@@ -4,12 +4,12 @@ const reasons = [
     body: "The shop is open 8 a.m. to 8 p.m. every day, and customer service is available after hours. You get us, not a call center in another state.",
   },
   {
-    title: "You know what you’re towing",
-    body: "Sleeps, length, and the nightly rate are on the page before you call. If you’re unsure the trailer matches your truck, ask. We’d rather say so up front.",
+    title: "Stay put, or hook up",
+    body: "Every trailer can be used on our lot or towed. If you take it on the road and you’re unsure about your truck, ask. We’d rather say so up front.",
   },
   {
-    title: "The price on the page is the price",
-    body: "Daily, weekly, and monthly rates are listed for every trailer. A week costs less than seven separate nights, and you can see that before you inquire.",
+    title: "Both prices are on the page",
+    body: "On-site and on-the-road rates are listed for every trailer. The road price is three times the on-site price, for a night, a week, or a month.",
   },
 ] as const;
 
@@ -20,7 +20,7 @@ export function WhyChooseUs() {
         Why rent from us
       </h2>
       <p className="mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-ink-soft">
-        A small lot, a local family, and trailers we would take out ourselves.
+        A small lot in Nampa. Sleep in a trailer here, or take one with you.
       </p>
       <ol className="mt-8 grid list-none gap-4 md:grid-cols-3">
         {reasons.map((reason, index) => (

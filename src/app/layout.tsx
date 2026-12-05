@@ -21,7 +21,7 @@ const nunito = Nunito_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Comfy Campers · Trailer rentals in Nampa, Idaho",
+    default: "Comfy Campers · Stay on-site or take a trailer on the road",
     template: "%s · Comfy Campers",
   },
   description: site.description,

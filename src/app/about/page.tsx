@@ -16,16 +16,19 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="Nampa, Idaho"
         title="About Comfy Campers"
-        lede="A family lot on Ustick Road. We rent trailers because we grew up using them."
+        lede="Stay in a trailer on our lot, or tow one and take it with you."
       />
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">
         <div className="max-w-2xl">
           <p className="text-pretty text-lg leading-relaxed text-ink-soft">{site.about}</p>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-ink-soft">
-            Pickup is at {site.address}. Call ahead and we&apos;ll have the trailer pulled up so
-            you can walk through it before you leave the lot. If you haven&apos;t towed much,
-            say so. We&apos;d rather spend a few minutes on the hitch than have you sort it out
-            in the driveway.
+            You can use a trailer two ways. Stay on-site at {site.address} and treat it like a
+            cabin. Or take it on the road and tow it yourself. On-the-road rates are three times
+            the on-site rates shown on each trailer.
+          </p>
+          <p className="mt-5 text-pretty text-lg leading-relaxed text-ink-soft">
+            If you haven&apos;t towed much and you want to take one, say so. We&apos;d rather
+            spend a few minutes on the hitch than have you sort it out in the driveway.
           </p>
           <Link href="/trailers" className={`${amberButtonClass} mt-8`}>
             Browse Trailers

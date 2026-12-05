@@ -38,9 +38,10 @@ export default function TermsPage() {
         <section>
           <h2 className="font-display text-3xl text-forest">Reservations</h2>
           <p className="mt-4">
-            Sending a form or leaving a message does not hold a trailer. Call or message us
-            with your dates and tow vehicle to confirm availability. The daily, weekly, and
-            monthly prices on each trailer page are starting rates for that trailer.
+            Sending a form or leaving a message does not hold a trailer. Tell us your dates and
+            whether you want to stay on-site or take the trailer on the road. If you are towing
+            it, tell us about the truck too. The daily, weekly, and monthly prices on each trailer
+            page are starting on-site rates. On-the-road rates are three times those on-site rates.
           </p>
           <p className="mt-4">A security deposit is required. We will tell you the amount when we confirm the reservation.</p>
         </section>

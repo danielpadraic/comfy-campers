@@ -50,7 +50,7 @@ export function TrailerBrowser({ trailers }: { trailers: Trailer[] }) {
           />
           <FilterSelect
             id="filter-price"
-            label="Max price"
+            label="Max on-site price"
             value={price}
             onChange={(value) => setPrice(value as PriceFilter)}
             options={priceFilters}
@@ -61,7 +61,7 @@ export function TrailerBrowser({ trailers }: { trailers: Trailer[] }) {
                 Clear filters
               </button>
             ) : (
-              <p className="pb-3 text-sm text-muted">Prices shown are nightly rates.</p>
+              <p className="pb-3 text-sm text-muted">Max price is the on-site nightly rate.</p>
             )}
           </div>
         </div>

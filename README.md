@@ -1,5 +1,25 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Inquiry email
+
+Trailer inquiries and the contact form send mail with [Resend](https://resend.com).
+
+Every message goes to `comfycampersidaho@gmail.com` and is copied to `danielpadraic@gmail.com`. The email includes the sender's name, email, phone, dates, message, and the trailer name when the form was sent from a trailer page.
+
+Copy `.env.example` to `.env.local` and set:
+
+- `RESEND_API_KEY` — API key from the Resend dashboard.
+- `RESEND_FROM_EMAIL` — a from address on a domain verified in Resend, for example `Comfy Campers <inquiries@comfycampersidaho.com>`.
+
+Add the same variables in the Vercel project (`danielpadraics-projects` / `comfycampers`) for Production, Preview, and Development:
+
+```bash
+vercel env add RESEND_API_KEY --scope danielpadraics-projects
+vercel env add RESEND_FROM_EMAIL --scope danielpadraics-projects
+```
+
+`onboarding@resend.dev` can be used for a first test, but Resend only delivers that sender to the account owner's inbox.
+
 ## Getting Started
 
 First, run the development server:

@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/data/site";
+import { sendInquiry } from "@/lib/send-inquiry";
 import { stripeCheckoutEnabled, stripeComingSoonCopy } from "@/lib/payments";
+import { RentalChoiceFields } from "@/components/RentalChoiceFields";
 import { amberButtonClass, fieldClass, labelClass, outlineButtonClass } from "@/lib/ui";
 
 type InquiryFormProps = {
@@ -13,6 +15,7 @@ type InquiryFormProps = {
 
 export function InquiryForm({ trailerName, trailerSlug, labelledBy }: InquiryFormProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
@@ -21,7 +24,7 @@ export function InquiryForm({ trailerName, trailerSlug, labelledBy }: InquiryFor
     successRef.current?.focus();
   }, [submitted]);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const payload = {
@@ -33,6 +36,7 @@ export function InquiryForm({ trailerName, trailerSlug, labelledBy }: InquiryFor
       startDate: String(data.get("startDate") ?? ""),
       endDate: String(data.get("endDate") ?? ""),
       message: String(data.get("message") ?? ""),
+      rentalOption: String(data.get("rentalOption") ?? ""),
     };
 
     if (payload.endDate < payload.startDate) {
@@ -40,8 +44,14 @@ export function InquiryForm({ trailerName, trailerSlug, labelledBy }: InquiryFor
       return;
     }
 
-    console.log("Booking inquiry", payload);
     setError(null);
+    setPending(true);
+    const result = await sendInquiry(payload);
+    setPending(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
     setSubmitted(true);
   }
 
@@ -71,6 +81,7 @@ export function InquiryForm({ trailerName, trailerSlug, labelledBy }: InquiryFor
       ) : (
         <form aria-labelledby={labelledBy} onSubmit={onSubmit} className="grid gap-4">
           <p className="text-sm text-muted">Fields marked * are required.</p>
+          <RentalChoiceFields />
           <div className="grid gap-4 sm:grid-cols-2">
             <label className={labelClass}>
               Name<span aria-hidden="true"> *</span>
@@ -127,8 +138,8 @@ export function InquiryForm({ trailerName, trailerSlug, labelledBy }: InquiryFor
               {error}
             </p>
           ) : null}
-          <button type="submit" className={`${amberButtonClass} w-full`}>
-            Send inquiry
+          <button type="submit" className={`${amberButtonClass} w-full`} disabled={pending}>
+            {pending ? "Sending..." : "Send inquiry"}
           </button>
         </form>
       )}
